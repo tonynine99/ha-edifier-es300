@@ -1,44 +1,31 @@
-# Edifier ES300 for Home Assistant
 
-[![HACS Custom](https://shields.io)](https://github.com)
-[![GitHub Release](https://shields.io)](https://github.com)
-[![PyPI - edifier-es300](https://shields.io)](https://pypi.org)
-[![License: MIT](https://shields.io)](LICENSE)
+## Overview & Dual-Path Architecture
 
-Local, cloud-free Home Assistant integration for the **Edifier ES300** wireless desktop speaker, powered by the [`edifier-es300`](https://pypi.org) library.
+Standard wireless streaming exposes only basic media playback controls and introduces wake-up delays on short voice notifications. **Edifier ES300 for Home Assistant** combines full hardware control over your local network with a direct wired USB audio path into a single unified Home Assistant device:
 
----
-
-## Why This Integration Exists: Zero-Latency USB Audio + Wi-Fi Control
-
-Wireless speakers connected over **AirPlay** or **Bluetooth** suffer from a **4–5 second wake-up and buffering delay**. In a smart home, that kills instant **TTS voice announcements**, doorbell chimes, and reactive sound alerts—often cutting off the first words of a message while the speaker wakes up.
-
-**Edifier ES300 for Home Assistant** solves this with a dual-path hybrid architecture:
-
-1. **Instant Audio Path — Direct USB Cable + Local Audio Add-on (`media_player.local_audio`)**
-   - Connect the Edifier ES300 directly to your Home Assistant server via **USB** and run the **Local Audio** add-on (Sendspin player for Music Assistant).
-   - Audio stays permanently awake and fires **in the exact millisecond** a TTS notification or track starts—zero AirPlay/Bluetooth sleep lag.
-   - Automatically proxies rich track metadata, album artwork, playback state, and queue controls from **Music Assistant** (Spotify, Apple Music, YouTube Music, Tidal, Qobuz, Plex, Jellyfin) and Home Assistant TTS into one unified entity.
-2. **Full Hardware Control Path — Local Wi-Fi TCP (`:8080`)**
-   - While audio travels over USB, the integration talks directly to the speaker over your LAN (`TCP :8080`) using the reverse-engineered Edifier Home protocol to control hardware amplifier volume (`0–30`), 6-band EQ, input source, ambient lighting, night mode, sleep timer, and battery/Wi-Fi telemetry.
+1. **Full Firmware & Hardware Control via Local Wi-Fi (`TCP :8080`)**
+   - Communicates directly with the speaker over your LAN using the local TCP protocol—exposing all device firmware capabilities inside Home Assistant: hardware amplifier volume (`0–30`), 6-band hardware equalizer, EQ presets, physical input switching, ambient LED lighting controls, sleep timer, soft-standby Night Mode, and battery/Wi-Fi telemetry.
+2. **Near-Instant USB Audio Path (`media_player.local_audio`)**
+   - Designed to work alongside a direct **USB connection** from your Home Assistant host to the speaker using the **Local Audio** add-on (Sendspin player for Music Assistant).
+   - Keeping the audio link wired over USB provides ultra-low latency and near-instant playback for Home Assistant **TTS announcements** and alerts without wireless wake-up delays, while automatically bridging rich track metadata and album artwork from **Music Assistant** (Spotify, Apple Music, YouTube Music, Tidal, Qobuz, Plex, Jellyfin) into the unified `media_player` entity.
 
 ---
 
-## Key Features & Smart Engineering
+## Key Features
 
-- **100% Local & Cloud-Free** — Works completely offline on your local network with automatic UDP/LAN device discovery (`ES300.discover`) plus manual IP/port configuration.
+- **100% Local & Cloud-Free** — Operates entirely on your local network with automatic LAN discovery (`ES300.discover`) as well as manual IP/port setup and reconfiguration.
+- **Comprehensive Device Control** — Access hardware features beyond simple playback: input source switching (`USB`, `Wi-Fi`, `Bluetooth`, `AUX`), hardware sleep timer, and live battery/connection sensors.
 - **Dual Volume Control Architecture**:
-  - **Hardware Amplifier Volume (`0–30`)** — Direct physical volume level of the ES300 speaker (`number.*_volume`).
+  - **Hardware Amplifier Volume (`0–30`)** — Direct physical amplifier level of the ES300 (`number.*_volume`).
   - **Media Player Volume (`0–100%`)** — Standard Home Assistant media player volume slider synced with playback.
-- **Smart Night Mode (Soft Standby with State Restore)** — Because the ES300 hardware protocol has no remote "power on" command after a hard power-off, toggling **Night Mode** saves your current volume and lighting state (`previous state`), drops hardware volume to `0`, and turns off all LEDs. Turning Night Mode off restores your exact previous volume and lighting settings.
+- **Smart Night Mode (Soft Standby with State Restore)** — Since the ES300 protocol does not support remote power-on after a full hardware shutdown, enabling **Night Mode** snapshots your current volume and lighting state (`previous state`), sets hardware volume to `0`, and turns off the LEDs. Disabling Night Mode restores your exact previous volume and lighting settings.
 - **6-Band Parametric Hardware Equalizer** — Independent `-6 dB` to `+6 dB` sliders (`62 Hz`, `250 Hz`, `1 kHz`, `4 kHz`, `8 kHz`, `16 kHz`) plus 5 built-in presets (`Classic`, `Monitor`, `Game`, `Vocal`, `Customized`).
-- **Ambient LED Lighting** — Power toggle, brightness slider (`0–100`), color selector (`Yellow`, `White`), and lighting effects (`Static`, `Breathing`, `Waterflow`).
-- **Hardware Sleep Timer & Input Switching** — Switch between `USB`, `Wi-Fi`, `Bluetooth`, and `AUX` inputs or set a hardware sleep timer (`Off`, `15 min`, `30 min`, `60 min`, `180 min`, `720 min`, `1440 min`).
+- **Ambient LED Lighting** — Power switch, brightness control (`0–100`), color selection (`Yellow`, `White`), and lighting effects (`Static`, `Breathing`, `Waterflow`).
 ---
 
 ## Hardware & Software Prerequisites
 
-1. **Edifier ES300** connected to your local Wi-Fi network (for TCP `:8080` hardware control) **and** plugged into your Home Assistant host via **USB cable** (for zero-latency audio).
+1. **Edifier ES300** connected to your local Wi-Fi network (for TCP `:8080` hardware control) **and** connected to your Home Assistant host via **USB cable** (for wired audio playback).
 2. **Local Audio Add-on** installed and running in Home Assistant (exposes `media_player.local_audio` as a synchronized Sendspin / Music Assistant player over USB).
 3. Speaker input set to **`USB`** (can be switched directly from Home Assistant via `select.*_input_source`).
 
@@ -85,7 +72,13 @@ Wireless speakers connected over **AirPlay** or **Bluetooth** suffer from a **4�
 1. Go to **Settings → Devices & Services → + Add Integration**.
 2. Search for **Edifier ES300**.
 3. The integration automatically scans your LAN (`ES300.discover`) and lists discovered speakers by IP and port (`8080`), or allows manual IP/port entry.
-4. Once added, verify that **Input Source** is set to **`USB`** for instant TTS and Music Assistant playback.
+4. Once added, verify that **Input Source** is set to **`USB`** for near-instant TTS and Music Assistant playback.
+
+---
+
+## Disclaimer
+
+This project is an independent, community-developed integration and is **not affiliated with, endorsed by, sponsored by, or officially connected to Edifier International Limited** or any of its subsidiaries. All product names, trademarks, and brand names (`Edifier`, `ES300`, `Home Assistant`, `Music Assistant`) are the property of their respective owners and are used strictly for identification and compatibility purposes.
 
 ---
 
