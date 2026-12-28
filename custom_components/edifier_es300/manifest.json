@@ -1,0 +1,10 @@
+{
+  "domain": "edifier_es300",
+  "name": "Edifier ES300",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://pypi.org",
+  "iot_class": "local_polling",
+  "requirements": ["edifier-es300==1.0.3"],
+  "version": "1.0.0"
+}

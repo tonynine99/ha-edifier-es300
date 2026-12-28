@@ -1,0 +1,5 @@
+DOMAIN = "edifier_es300"
+CONF_HOST = "host"
+CONF_PORT = "port"
+DEFAULT_PORT = 8080
+SCAN_INTERVAL_SECONDS = 15

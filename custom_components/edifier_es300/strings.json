@@ -1,0 +1,46 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Edifier ES300 Setup",
+        "description": "Searching for Edifier ES300 speakers on your local network."
+      },
+      "pick": {
+        "title": "Select Edifier ES300",
+        "description": "Choose a discovered speaker or enter its IP address manually.",
+        "data": {
+          "speaker": "Speaker"
+        }
+      },
+      "manual": {
+        "title": "Connect to Edifier ES300",
+        "description": "Enter the local IP address and TCP port of your speaker.",
+        "data": {
+          "host": "IP Address",
+          "port": "Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the speaker. Check IP address and Wi-Fi connection."
+    },
+    "abort": {
+      "already_configured": "This speaker is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Edifier ES300 Settings",
+        "description": "Update speaker IP address or TCP port.",
+        "data": {
+          "host": "IP Address",
+          "port": "Port"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the speaker. Check IP address and Wi-Fi connection."
+    }
+  }
+}
